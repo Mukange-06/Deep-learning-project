@@ -1,6 +1,4 @@
-============================================================================
 FACIAL EMOTION RECOGNITION WITH DEEP LEARNING AND COMPUTER VISION
-============================================================================
 
 Classifies a face image into 7 emotions (angry, disgust, fear, happy,
 neutral, sad, surprise) with convolutional neural networks trained on the
@@ -9,7 +7,6 @@ finds the face and the neural network predicts the emotion.
 
 
 THE THREE MODELS
-----------------
 
 MODEL 1 - VGG-style CNN built from scratch
   Notebook:      train_emotion_model1.ipynb
@@ -25,7 +22,10 @@ MODEL 3 (IMPROVED) - ResNet-18-style network, flip test-time augmentation,
 optional ensemble
   Notebook:      train_emotion_model_v2.ipynb
   Parameters:    11,180,871 (11.2 M)
-  Test accuracy: fill in after training: ____ %
+  Test accuracy: 66.9 %
+
+Model 3 improves on Model 1 by 4.4 percentage points and on Model 2 by 5.7
+percentage points.
 
 Note: Models 1 and 2 used the test set to choose the best checkpoint, so
 their numbers are slightly optimistic. Model 3 uses a separate train /
@@ -33,7 +33,6 @@ validation / test split and touches the test set only once, at the end.
 
 
 CONTENTS
---------
 
   1. Project files
   2. Setup
@@ -46,9 +45,8 @@ CONTENTS
   9. Limitations
 
 
-============================================================================
+
 1. PROJECT FILES
-============================================================================
 
   README.txt                      this file
   requirements.txt               Python packages for running the scripts locally
@@ -66,9 +64,8 @@ Files created by training (not stored in Git, they can be large):
   emotion_resnet_seed2.keras     optional extra ensemble member
 
 
-============================================================================
+
 2. SETUP
-============================================================================
 
 Option A - Google Colab (recommended for training, free GPU)
 
@@ -97,13 +94,11 @@ Training on a laptop CPU is very slow. Train in Colab, then download the
 model files and run the webcam script locally (section 6).
 
 
-============================================================================
+
 3. DATASET (KAGGLE) AND HOW TO LOAD IT
-============================================================================
 
 
 3.1 Download FER2013 from Kaggle
---------------------------------
 
 FER2013 contains 35,887 grayscale face images of 48 x 48 pixels in 7
 classes.
@@ -140,7 +135,6 @@ Class numbers used everywhere in this project:
 
 
 3.2 Build fer2013_clean.zip
----------------------------
 
 The notebooks load one file, fer2013_clean.zip, that contains train.npz,
 val.npz, test.npz (arrays X = images, y = labels) and manifest_clean.csv.
@@ -163,7 +157,6 @@ inside, you can use it directly.
 
 
 3.3 Load the dataset in the notebook
-------------------------------------
 
 Upload fer2013_clean.zip to Colab (/content/fer2013_clean.zip). Both
 notebooks read it from the variable CSV_PATH:
@@ -176,9 +169,8 @@ splits, scales the pixels to 0 - 1 and reshapes them to (N, 48, 48, 1).
 Check that the printed shapes and class counts look right before training.
 
 
-============================================================================
+
 4. RUN MODEL 1 AND MODEL 2 (ORIGINAL NOTEBOOK)
-============================================================================
 
 Open train_emotion_model1.ipynb. Run the cells from top to bottom. Each cell
 is identified by a comment or line it contains (use the notebook search if
@@ -237,16 +229,16 @@ After running both: emotion_model_cnn_backup.h5 = Model 1, and
 emotion_model.h5 = Model 2.
 
 
-============================================================================
+
 5. RUN THE IMPROVED MODEL (MODEL 3)
-============================================================================
 
 Open train_emotion_model_v2.ipynb in Colab with a GPU runtime and run the
 cells from top to bottom.
 
+Result: 66.9 % test accuracy (Model 1: 62.50 %, Model 2: 61.19 %).
+
 
 What was changed and why
-------------------------
 
   Problem: the test set was also the validation set, so the score was
   optimistic.
@@ -282,7 +274,6 @@ What was changed and why
 
 
 Cells of the notebook
----------------------
 
   # 1. Imports, config, GPU
       all settings in one place (WIDTHS, EPOCHS, BATCH, PEAK_LR, CSV_PATH,
@@ -319,7 +310,6 @@ Cells of the notebook
 
 
 Settings you may want to change (first cell)
---------------------------------------------
 
   - WIDTHS = (64, 128, 256, 512) gives about 11.2 M parameters. (48, 96,
     192, 384) gives about 6.3 M and (32, 64, 128, 256) about 2.8 M (faster,
@@ -330,13 +320,9 @@ Settings you may want to change (first cell)
   - USE_ORIGINAL_SPLITS = False creates your own stratified 70 / 15 / 15
     split instead.
 
-After training, write the test accuracy into the Model 3 entries at the top
-of this file and in section 7.
 
 
-============================================================================
 6. REAL-TIME EMOTION DETECTION WITH THE CAMERA
-============================================================================
 
 How it works:
 
@@ -355,7 +341,6 @@ identify who the person is.
 
 
 Option A - on your laptop (recommended)
----------------------------------------
 
   1. Download the trained model file(s) from Colab (for example
      emotion_resnet_seed42.keras) into the project folder.
@@ -388,7 +373,6 @@ Useful options: --no-flip (faster), --alpha 0.4 (smoothing: 1 = none, lower
 
 
 Option B - inside Colab (browser camera)
-----------------------------------------
 
 At the end of train_emotion_model_v2.ipynb, run the two cells in section 10.
 The first loads the model files (it uses the models you just trained, or
@@ -396,9 +380,8 @@ list your own files in MODEL_PATHS). The second opens the browser camera;
 allow camera access when the browser asks. Stop the cell to end the stream.
 
 
-============================================================================
+
 7. COMPARISON WITH PUBLISHED RESEARCH
-============================================================================
 
 All numbers are test accuracies on FER2013 as reported by the authors.
 Protocols differ (single model versus ensemble, extra training data), so
@@ -467,8 +450,7 @@ This project:
 
   - Model 1 - VGG-style CNN: 62.50 %
   - Model 2 - MobileNetV2 transfer learning: 61.19 %
-  - Model 3 - ResNet-18 style + flip TTA (+ ensemble): fill in after
-    training
+  - Model 3 - ResNet-18 style + flip TTA (+ ensemble): 66.9 %
 
 More results on the community leaderboard:
 
@@ -476,6 +458,10 @@ More results on the community leaderboard:
 
 Notes on comparability:
 
+  - Model 3 (66.9 %) is well above basic CNNs such as Singh and Nasoz (61.7
+    %) but below the heavily tuned networks and ensembles of about 70 - 76
+    %; the improved training recipe, longer tuning and more ensemble members
+    are the next steps to close that gap.
   - The fer2013_clean.zip used here has fewer images than the original
     35,887 because duplicates are removed, so the numbers are not strictly
     like-for-like.
@@ -483,9 +469,8 @@ Notes on comparability:
     above 70 % are hard.
 
 
-============================================================================
+
 8. TROUBLESHOOTING
-============================================================================
 
   FileNotFoundError: /content/fer2013_clean.zip
       Upload the zip to Colab first, or change CSV_PATH. Uploaded files
@@ -527,9 +512,8 @@ Notes on comparability:
       front-facing light.
 
 
-============================================================================
+
 9. LIMITATIONS
-============================================================================
 
   - The model recognises facial expressions, not what a person actually
     feels. Posed, exaggerated or culture-specific expressions can be
@@ -543,9 +527,8 @@ Notes on comparability:
     grading, security) without proper validation and consent.
 
 
-============================================================================
+
 CREDITS
-============================================================================
 
   - Dataset: FER2013, created by Pierre-Luc Carrier and Aaron Courville for
     the ICML 2013 Challenges in Representation Learning (distributed on
