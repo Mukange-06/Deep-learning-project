@@ -1,0 +1,10 @@
+# Packages for running the scripts on your own computer (training notebooks run in Colab)
+tensorflow>=2.16        # includes Keras 3
+numpy
+pandas
+scikit-learn
+matplotlib
+opencv-python
+pillow
+# optional: only needed to download the dataset from the command line
+# kaggle
